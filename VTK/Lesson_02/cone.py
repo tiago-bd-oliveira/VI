@@ -5,9 +5,9 @@
 # This example creates a polygonal model of a Cone e visualize the results in a
 # VTK render window.
 # The program creates the cone, rotates it 360º and closes
-# The pipeline  source -> mapper -> actor -> renderer  is typical 
+# The pipeline  source -> mapper -> actor -> renderer  is typical
 # and can be found in most VTK programs
-  
+
 # Imports
 import vtk
 
@@ -19,7 +19,7 @@ import vtk
 coneSource = vtk.vtkConeSource()
 
 # We create an instance of vtkPolyDataMapper to map the polygonal data
-# into graphics primitives. We connect the output of the cone source 
+# into graphics primitives. We connect the output of the cone source
 # to the input of this mapper.
 
 coneMapper = vtk.vtkPolyDataMapper()
@@ -31,8 +31,21 @@ coneMapper.SetInputConnection( coneSource.GetOutputPort() )
 # matrix. We set this actor's mapper to be coneMapper which we created
 # above.
 
+property = vtk.vtkProperty()
+property.SetColor(1.0, 0.3882, 0.2784)
+property.SetDiffuse(0.7)
+property.SetSpecular(0.4)
+property.SetSpecularPower(20)
+property.SetOpacity(0.5)
+
 coneActor = vtk.vtkActor()
 coneActor.SetMapper(coneMapper)
+coneActor.SetProperty(property)
+
+coneActor2 = vtk.vtkActor()
+coneActor2.SetMapper(coneMapper)
+coneActor2.SetPosition(0, 2, 0)
+coneActor2.SetProperty(property)
 
 # Create the Renderer and assign actors to it. A renderer is like a
 # viewport. It is part or all of a window on the screen and it is
@@ -40,6 +53,7 @@ coneActor.SetMapper(coneMapper)
 # color here.
 ren = vtk.vtkRenderer()
 ren.AddActor( coneActor )
+ren.AddActor( coneActor2 )
 ren.SetBackground(1.0, 0.55, 0.41)
 
 # Finally we create the render window which will show up on the screen.
@@ -51,6 +65,8 @@ renWin.AddRenderer(ren)
 
 renWin.SetSize(640, 480)
 renWin.SetWindowName('Cone')
+
+
 
 
 # Adds a render window interactor to the cone example to

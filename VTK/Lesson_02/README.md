@@ -12,7 +12,7 @@
 Open and run the available example cone.py.
 Modify the properties of the cone according to the following code:
 
-``` html
+``` python
 coneActor.GetProperty().SetColor(0.2, 0.63, 0.79)
 coneActor.GetProperty().SetDiffuse(0.7)
 coneActor.GetProperty().SetSpecular(0.4)
@@ -22,7 +22,7 @@ coneActor.GetProperty().SetSpecularPower(20)
 Create a new cone with the following properties (in this case, an object of type vtkProperty is used to store the properties. This method is far preferable when several objects share the same properties)
 
 
-``` html
+``` python
 #Create a property and directly manipulate it. Assign it to the second actor.
 
 property = vtkProperty()
@@ -59,7 +59,7 @@ Modify the code to display two spheres instead of two cones. Change the code in 
 Make a VTK program  that allows to visualize a plane (vtkPlaneSource) based on  the example of the Cone with interaction .
 Analyze the vtkTexture class and use the VTKXXXReader class to read an image and map it to the created plane. You may use the VTKJPGReader class to read an image and use it as a texture as shown in the following code.
 
-``` html
+``` python
 JPGReader = vtkJPEGReader()
 JPGReader.SetFileName("./VTK/#02/Images/lena.JPG")
 JPGReader.Update()
@@ -75,7 +75,7 @@ Try changing the size of the Plane (you can use the setOrigin, SetPoint1 and Set
 Most VTK objects have a given position and orientation (this is the case of vtkSphereSource, vtkConeSource,... which have methods that allow defining the position of the sphere/cone in space).
 Despite this, many classes do not allow this type of manipulation, in these situations, it is necessary to define the transformation using the vtkTransformFilter or vtkTransformPolyDataFilter filters as shown in the following code.
 
-``` html
+``` python
 plane = vtkPlaneSource()
   	
 # Definition of the transformation (a translation)
@@ -104,7 +104,7 @@ Create six planes and use six different texture images for each one (you may use
 An important feature of VTK is the possibility to define Callback functions making it possible to associate to an object a "callback" function to be executed whenever a given event occurs. The association between the function and the event is done using an observer.
 Add the following function in the cone with interaction example (cone.py in lesson 02)
 
-``` html
+``` python
 ##############################
 # Callback for the interaction
 ##############################
@@ -130,5 +130,3 @@ ren.AddObserver(vtkCommand.AnyEvent,mo1)
 ```
 
 What do you observe when running the program? Try modifying the type of interaction (EndEvent, StartEvent, ResetCameraEvent, etc...)
-
-
