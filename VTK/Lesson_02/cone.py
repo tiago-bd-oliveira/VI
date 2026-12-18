@@ -11,6 +11,17 @@
 # Imports
 import vtk
 
+class vtkMyCallback(object):
+    def __init__(self, renderer):
+        self.ren = renderer
+
+    def __call__(self, caller, ev):
+        # Just do this to demonstrate who called callback and the event that triggered it.
+        print(caller.GetClassName(), 'Event Id:', ev)
+        # Now print the camera position.
+        print("Camera Position: %f, %f, %f" % (self.ren.GetActiveCamera().GetPosition()[0],self.ren.GetActiveCamera().GetPosition()[1],self.ren.GetActiveCamera().GetPosition()[2]))
+
+
 # We Create an instance of vtkConeSource and set some of its
 # properties. The instance of vtkConeSource "cone" is part of a
 # visualization pipeline (it is a source process object); it produces data
@@ -55,6 +66,9 @@ ren = vtk.vtkRenderer()
 ren.AddActor( coneActor )
 ren.AddActor( coneActor2 )
 ren.SetBackground(1.0, 0.55, 0.41)
+
+mo1 = vtkMyCallback(ren)
+ren.AddObserver(vtk.vtkCommand.AnyEvent,mo1)
 
 # Finally we create the render window which will show up on the screen.
 # We put our renderer into the render window using AddRenderer. We also
