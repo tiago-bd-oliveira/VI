@@ -11,7 +11,7 @@ Glyphing is a form of visualization that represents data using geometric represe
 The vtkGlyph3D class allows using this type of representation. To do so, the object needs an input (typically data with the various points where the Glyphs should be placed) and a source (which corresponds to the symbol to be placed at the various points).
 Study the vtkGlyph 3D class and visualize a sphere with cones placed at each point of the sphere's polygonal model. You may adapt the following code.
 
-``` html
+``` python
 glyph = vtkGlyph3D()
 glyph.SetSourceConnection(coneSource.GetOutputPort())
 glyph.SetInputConnection(sphereSource.GetOutputPort())
@@ -30,7 +30,7 @@ Note that the picking action is predefined in VTK with the P key.
 Finally add a sphere indicating the selected point. To do so, create an actor that represents the sphere, which will be passed to the callback and whose position will be updated according to the selected point (actor's SetPosition method).
 Note: You may use the VisibilityOn/VisibilityOff methods so that the sphere is only visible after picking.
 
-``` html
+``` python
 myPicker = vtkPointPicker()
 mo1 = vtkMyCallback(myPicker)
 myPicker.AddObserver(vtkCommand.EndPickEvent ,mo1)
@@ -42,24 +42,26 @@ iren.SetPicker(myPicker)
 Modify the CallBack (see last lecture) to show the point coordinates in the renderer next to the selected point. Use a textMapper and a vtkActor2D to visualize the coordinates of the selected point in the renderer.
 To do so, modify the program as follows:
 
-``` html
-textMapper = vtkTextMapper()
+```python
+import vtk
 
-textActor = vtkActor2D()
-textActor.SetMapper(textMapper);
-textActor.VisibilityOff();
+textMapper = vtk.vtkTextMapper()
+textActor = vtk.vtkActor2D()
+textActor.SetMapper(textMapper)
+textActor.VisibilityOff()
+ren1.AddActor(textActor)
 
-ren1.AddActor( textActor );
+def on_end_pick(picker, event):
+    pos = picker.GetSelectionPoint()
+    textMapper.SetInput(f"({pos[0]:.0f}, {pos[1]:.0f})")
+    textActor.SetPosition(pos[0], pos[1])
+    textActor.VisibilityOn()
 
-mo1 = vtkMyCallback()
-mo1.tMapper = textMapper;
-mo1.tActor = textActor;
-  
-myPicker = vtkPointPicker()
-	
-myPicker.AddObserver(vtkCommand::EndPickEvent ,mo1)
+myPicker = vtk.vtkPointPicker()
+myPicker.AddObserver(vtk.vtkCommand.EndPickEvent, on_end_pick)
+# or equivalently: myPicker.AddObserver("EndPickEvent", on_end_pick)
 
-iren.SetPicker(myPicker);
+iren.SetPicker(myPicker)
 ```
 
 The pseudo code of your program should be:

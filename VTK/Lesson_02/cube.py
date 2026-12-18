@@ -5,7 +5,7 @@ import vtk
 IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
 
 
-def make_face(rotation, image):
+def make_face(rotation: tuple[tuple[int, int, int], int], image: str):
     """Return an actor: a unit plane textured with `image`, rotated by
     `rotation` = (axis, angle) and pushed 0.5 out along its own normal."""
     plane = vtk.vtkPlaneSource()  # unit square in XY, centred on origin, normal +Z
